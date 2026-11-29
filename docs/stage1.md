@@ -146,7 +146,6 @@ Sri-Lankan-Food-Recognition-and-Information-System/
 ├─ data/
 │  ├─ imgs_raw/        original images, never edited (not in GitHub)
 │  ├─ imgs_cleaned/    cleaned images (not in GitHub)
-│  ├─ imgs_split/      train / val / test (later; not in GitHub)
 │  └─ food_info/       recipes, ingredients, nutrition (in GitHub)
 ├─ logs/
 │  ├─ dedup/           master logs (manifest, removed log, duplicate groups)
@@ -221,24 +220,6 @@ Extras we planned:
 ## 11. What "normalisation" means here
 
 We don't rewrite the image files. At load time the code resizes each image to a fixed size (224×224 for most pretrained models), scales pixels to 0-1, and then applies the pretrained model's own mean and standard deviation. Augmentation (crops, flips, small rotations, mild colour changes) is applied to **training images only**.
-
----
-
-## 12. To-do list (in order)
-
-- [ ] Run the audit notebook on the new cleaned set and handle leftover groups
-- [ ] Skim the new dosa, idli and kottu images for mixed platters, non-food and weird artifacts (a thumbnail-grid helper will make this quick)
-- [ ] Update counts in both READMEs; back up `imgs_cleaned` to Drive; push to GitHub
-- [ ] Agree a **data freeze date** with the group
-- [ ] Build the master table (file, class, source, group, session), merging audit groups and capping sessions
-- [ ] Design and build the split (last, because the cleaned filenames are renumbered on every rerun)
-- [ ] Build the input pipeline (resize, normalise, augment)
-- [ ] First experiment: frozen embeddings, learning curve, label-noise list
-- [ ] Fine-tune models; train the from-scratch baseline
-- [ ] Evaluation: confusion matrix, per-class metrics, misclassified examples, Grad-CAM
-- [ ] Nutrition teammate finishes `food_lookup.csv`; link it to predictions
-- [ ] Optional small demo app
-- [ ] Report, slides, rehearsal; name files `<studentID>_...`; upload to the LMS
 
 ---
 
