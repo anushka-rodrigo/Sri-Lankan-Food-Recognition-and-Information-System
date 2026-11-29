@@ -22,7 +22,7 @@ Sri-Lankan-Food-Recognition-and-Information-System/
 ├─ data/
 │  ├─ imgs_raw/         original images (not in GitHub, see data/raw/README.md)
 │  ├─ imgs_cleaned/       cleaned images (not in GitHub, see data/raw/README.md)
-│  ├─ imgs_split/       train / val / test (not in GitHub)
+│  ├─ imgs_prepared/       imgs after preprocessing
 │  └─ food_info/   food metadata: ingredients, recipes, nutrition (in GitHub)
 ├─ notebooks/      cleaning, training, evaluation
 ├─ models/         saved model weights (if small)
