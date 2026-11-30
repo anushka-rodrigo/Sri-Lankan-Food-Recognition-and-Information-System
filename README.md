@@ -30,10 +30,31 @@ Sri-Lankan-Food-Recognition-and-Information-System/
 └─ README.md
 ```
 
-## Getting the data
+## Setup
 
-1. Download the image dataset from **[link]** and extract it into `data/raw/`.
-2. The nutrition metadata is already in `data/food_info/`.
+1. `git clone <repo-url>` and `cd Sri-Lankan-Food-Recognition-and-Information-System`
+2. `conda env create -f environment.yml` then `conda activate food-cnn`
+3. Install PyTorch for your hardware (see pytorch.org). NVIDIA GPU example:
+   `python -m pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126`
+   No GPU: `python -m pip install torch torchvision`
+4. `python -m pip install -r requirements.txt`
+5. `python -m ipykernel install --user --name food-cnn --display-name "Python (food-cnn)"`
+6. Download `imgs_prepared.zip` from <Drive link> and extract to `data/imgs_prepared/`
+7. Run the smoke test below. Make a test.ipynb file inside notebooks folder and run it.
+
+```python
+import sys
+from pathlib import Path
+root = next(p for p in [Path.cwd(), *Path.cwd().parents] if (p / "src" / "food_data.py").exists())
+sys.path.insert(0, str(root / "src"))
+
+import food_data as fd
+t = fd.load_table()
+print(len(t), t["label"].nunique())            # expect 1357 9
+tr, va = fd.fold_split(t, 0)
+x, y = next(iter(fd.train_loader(tr, fd.train_tf(), batch_size=32)))
+print(x.shape)                                 # expect torch.Size([32, 3, 224, 224])                                 # expect torch.Size([32, 3, 224, 224])
+```
 
 ## Pipeline
 

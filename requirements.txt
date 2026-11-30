@@ -1,0 +1,9 @@
+numpy
+pandas
+pillow
+tqdm
+matplotlib
+scikit-learn
+scipy
+opencv-python-headless
+ipykernel

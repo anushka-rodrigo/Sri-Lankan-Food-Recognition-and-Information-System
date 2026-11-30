@@ -1,0 +1,4 @@
+name: food-cnn
+dependencies:
+  - python=3.11
+  - pip
