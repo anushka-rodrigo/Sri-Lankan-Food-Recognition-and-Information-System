@@ -53,7 +53,7 @@ t = fd.load_table()
 print(len(t), t["label"].nunique())            # expect 1357 9
 tr, va = fd.fold_split(t, 0)
 x, y = next(iter(fd.train_loader(tr, fd.train_tf(), batch_size=32)))
-print(x.shape)                                 # expect torch.Size([32, 3, 224, 224])                                 # expect torch.Size([32, 3, 224, 224])
+print(x.shape)                                 # expect torch.Size([32, 3, 224, 224])
 ```
 
 ## Pipeline
