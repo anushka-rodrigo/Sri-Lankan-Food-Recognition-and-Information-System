@@ -82,4 +82,20 @@ print(x.shape)                                 # expect torch.Size([32, 3, 224, 
 
 ## Credits
 
-Image datasets: [list]. Recipe and nutrition metadata sources are listed in `data/food_info/README.md`.
+Image datasets are listed below. Recipe and nutrition metadata sources are listed in `data/food_info/README.md`.
+
+**Table 1: Image sources**
+
+| Dataset No. | Food | Source |
+|---|---|---|
+| 1 | Hoppers, Milk rice, String hoppers, Pittu, Kottu | [universe.roboflow.com/sri-lankan-dishes-q6msg/food-detect-ulvtq](https://universe.roboflow.com/sri-lankan-dishes-q6msg/food-detect-ulvtq) |
+| 2 | Dosa | [universe.roboflow.com/food-15dxz/breakfast-bw9zz](https://universe.roboflow.com/food-15dxz/breakfast-bw9zz) |
+| 3 | Hoppers, Milk rice | [universe.roboflow.com/sri-lankan-dishes/food_detetct2](https://universe.roboflow.com/sri-lankan-dishes/food_detetct2) |
+| 4 | Idli, Dosa | [universe.roboflow.com/arca-ai/foodlens_v2_dataset_detection](https://universe.roboflow.com/arca-ai/foodlens_v2_dataset_detection) |
+| 5 | Rice (plain) | [universe.roboflow.com/lanz-linag/rice-detection-xgv0k/dataset/7](https://universe.roboflow.com/lanz-linag/rice-detection-xgv0k/dataset/7) |
+| 6 | Parata | [universe.roboflow.com/rafiathescorpian-gmail-com/paratha-vpun9/dataset/1](https://universe.roboflow.com/rafiathescorpian-gmail-com/paratha-vpun9/dataset/1) |
+| 7 | Pittu | [universe.roboflow.com/foodmodel/breakfast_kerala/dataset/3](https://universe.roboflow.com/foodmodel/breakfast_kerala/dataset/3) |
+| 8 | Rice and curry | [universe.roboflow.com/s-ayesha-dissanayaka/meal-recog-segment2/dataset/2](https://universe.roboflow.com/s-ayesha-dissanayaka/meal-recog-segment2/dataset/2) |
+| 9 | Hoppers, String hoppers, Milk rice | [universe.roboflow.com/calorieesimate/srilankanfoods/dataset/1](https://universe.roboflow.com/calorieesimate/srilankanfoods/dataset/1) |
+| 10 | Idli, Dosa (phase 2) | [universe.roboflow.com/college-fdisg/food-image-assessment-mini](https://universe.roboflow.com/college-fdisg/food-image-assessment-mini) |
+| - | Kottu (phase 2) | Google Images (downloaded manually) |
