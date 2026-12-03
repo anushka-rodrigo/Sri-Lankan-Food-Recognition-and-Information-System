@@ -39,7 +39,7 @@ Sri-Lankan-Food-Recognition-and-Information-System/
    No GPU: `python -m pip install torch torchvision`
 4. `python -m pip install -r requirements.txt`
 5. `python -m ipykernel install --user --name food-cnn --display-name "Python (food-cnn)"`
-6. Download `imgs_prepared.zip` from <Drive link> and extract to `data/imgs_prepared/`
+6. Download the image data from [Google Drive](https://drive.google.com/drive/folders/18xDMgk56pX5oobheveSBUhFrN6Io2MMO?usp=sharing) and extract the contents into the `data/` directory.
 7. Run the smoke test below. Make a test.ipynb file inside notebooks folder and run it.
 
 ```python
