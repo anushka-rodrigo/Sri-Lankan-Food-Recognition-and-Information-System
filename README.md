@@ -12,7 +12,7 @@ Dosa · Hoppers · Idli · Kottu · Milk Rice · Parata · Pittu · Rice · Stri
 photo → resize/normalize → CNN → class probabilities → top prediction → look up food info → show result
 ```
 
-- **Model:** CNN built and trained by us (TensorFlow/Keras or PyTorch: [choose]), compared with a pretrained baseline ([e.g. MobileNetV2]).
+- **Model:** PyTorch / torchvision. Pretrained EfficientNet-B0 and ResNet-50 (MobileNetV3 as the lightweight option) are compared as frozen feature extractors and with partial and full fine-tuning, against a CNN trained from scratch.
 - **Food info:** ingredients, recipe and nutrition come from a curated metadata table (`data/food_info/data/food_lookup.csv`). The CNN only predicts the class. The information is looked up by the exact class name. See the [label mapping](data/food_info/README.md) if the model uses the cleaned notebook folder names.
 
 ## Project structure
@@ -20,13 +20,18 @@ photo → resize/normalize → CNN → class probabilities → top prediction �
 ```
 Sri-Lankan-Food-Recognition-and-Information-System/
 ├─ data/
-│  ├─ imgs_raw/         original images (not in GitHub, see data/raw/README.md)
-│  ├─ imgs_cleaned/       cleaned images (not in GitHub, see data/raw/README.md)
-│  ├─ imgs_prepared/       imgs after preprocessing
-│  └─ food_info/   food metadata: ingredients, recipes, nutrition (in GitHub)
-├─ notebooks/      cleaning, training, evaluation
+│  ├─ imgs_raw/        original images (not in GitHub, see data/imgs_raw/README.md)
+│  ├─ imgs_cleaned/    cleaned images (not in GitHub, see data/imgs_cleaned/README.md)
+│  ├─ imgs_prepared/   images after preprocessing (not in GitHub, shared via Drive)
+│  ├─ meta/            tables: master, folds (splits), near-duplicate groups, class map, normalisation stats
+│  └─ food_info/       food metadata: ingredients, recipes, nutrition (in GitHub)
+├─ docs/           stage notes (data preparation, training)
+├─ notebooks/      cleaning, preprocessing, experiments, smoke test
+├─ src/            food_data.py (input pipeline), train.py (training)
+├─ results/        experiment outputs (predictions, training curves)
 ├─ models/         saved model weights (if small)
 ├─ reports/        report, figures, slides
+├─ environment.yml, requirements.txt
 └─ README.md
 ```
 
@@ -40,7 +45,7 @@ Sri-Lankan-Food-Recognition-and-Information-System/
 4. `python -m pip install -r requirements.txt`
 5. `python -m ipykernel install --user --name food-cnn --display-name "Python (food-cnn)"`
 6. Download the image data from [Google Drive](https://drive.google.com/drive/folders/18xDMgk56pX5oobheveSBUhFrN6Io2MMO?usp=sharing) and extract the contents into the `data/` directory.
-7. Run the smoke test below. Make a test.ipynb file inside notebooks folder and run it.
+7. Run `notebooks/smokeTest.ipynb` (the same code is below) to check that the data and the environment work.
 
 ```python
 import sys
@@ -59,10 +64,10 @@ print(x.shape)                                 # expect torch.Size([32, 3, 224, 
 ## Pipeline
 
 1. Collect and clean images (duplicates, wrong labels, low quality)
-2. Split into train / validation / test (no leakage)
+2. Group near-duplicate photos (same class, similarity >= 0.80) and build a grouped, stratified 5-fold split (no leakage)
 3. Preprocess: resize, normalize, augment (training only)
-4. Train a baseline CNN, then tune and compare with a pretrained model
-5. Evaluate: accuracy, per-class metrics, confusion matrix
+4. Fine-tune pretrained models (frozen, partial, full) and compare them with a CNN trained from scratch
+5. Evaluate with 5-fold cross-validation: macro-F1, per-class metrics, confusion matrix
 6. Connect predictions to food information
 
 ## Limitations
@@ -70,6 +75,8 @@ print(x.shape)                                 # expect torch.Size([32, 3, 224, 
 - One dominant dish per photo is assumed.
 - Nutrition values are approximate: they come from published reference profiles and recipe estimates. The Rice lookup shows plain cooked rice nutrition.
 - Metadata describes one reference variant per food, not every regional variation.
+- There is no locked test set: scores are 5-fold cross-validation scores on shared folds.
+- Natural-looking pittu is only 32 images; most pittu photos have an over-sharpened look.
 
 ## Team
 
