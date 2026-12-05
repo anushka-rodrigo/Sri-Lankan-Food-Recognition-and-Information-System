@@ -8,6 +8,8 @@ import torch
 import torch.nn as nn
 import torchvision
 from sklearn.metrics import f1_score
+import math
+from torch.utils.data import DataLoader, WeightedRandomSampler
 
 import food_data as fd
 
@@ -75,3 +77,96 @@ def count_params(net):
     total = sum(p.numel() for p in net.parameters())
     trainable = sum(p.numel() for p in net.parameters() if p.requires_grad)
     return total, trainable
+
+def make_loaders(tr_df, va_df, batch_size=32, workers=0, seed=0):
+    """same sampler and transforms as food_data, plus persistent workers (no respawn every epoch on Windows)"""
+    w = torch.as_tensor(fd.sample_weights(tr_df), dtype=torch.double)
+    sampler = WeightedRandomSampler(w, num_samples=len(tr_df), replacement=True,
+                                    generator=torch.Generator().manual_seed(seed))
+    kw = dict(num_workers=workers, pin_memory=torch.cuda.is_available(), persistent_workers=workers > 0)
+    train_dl = DataLoader(fd.FoodDataset(tr_df, fd.train_tf()), batch_size=batch_size,
+                          sampler=sampler, drop_last=True, **kw)
+    val_dl = DataLoader(fd.FoodDataset(va_df, fd.eval_tf()), batch_size=64, shuffle=False, **kw)
+    return train_dl, val_dl
+
+
+@torch.no_grad()
+def evaluate(net, loader, dev):
+    """loss, accuracy and macro-F1 on one loader, plus the class probabilities of every image"""
+    net.eval()
+    loss_sum, ys, probs = 0.0, [], []
+    for x, y in loader:
+        x, y = x.to(dev, non_blocking=True), y.to(dev, non_blocking=True)
+        with torch.autocast(dev, dtype=torch.bfloat16, enabled=(dev == "cuda")):
+            out = net(x)
+        out = out.float()
+        loss_sum += nn.functional.cross_entropy(out, y, reduction="sum").item()
+        probs.append(out.softmax(1).cpu()); ys.append(y.cpu())
+    probs, y = torch.cat(probs).numpy(), torch.cat(ys).numpy()
+    pred = probs.argmax(1)
+    m = dict(loss=loss_sum / len(y), acc=float((pred == y).mean()), f1=float(f1_score(y, pred, average="macro")))
+    return m, probs
+
+
+def train_one(model, regime, fold, epochs=25, batch_size=32, lr_head=1e-3, lr_backbone=1e-4, wd=1e-4,
+              smoothing=0.1, warmup=2, workers=0, seed=0, tag="", out_root=RESULTS, save_weights=False):
+    """Train one model/regime on every fold except `fold`, test on `fold`, save results/<model>_<regime>[_tag]/fold<k>/.
+    The epoch count is fixed: the final epoch is reported, never the best one (that would leak the held-out fold)."""
+    torch.manual_seed(seed); np.random.seed(seed)
+    torch.backends.cudnn.benchmark = True
+    dev = "cuda" if torch.cuda.is_available() else "cpu"
+    names = fd.class_names()
+    tr_df, va_df = fd.fold_split(fd.load_table(), fold)
+    train_dl, val_dl = make_loaders(tr_df, va_df, batch_size, workers, seed)
+
+    net, info = build_model(model, regime)
+    net.to(dev)
+    opt = torch.optim.AdamW(param_groups(net, info, lr_head, lr_backbone, wd))
+    total, warm = epochs * len(train_dl), warmup * len(train_dl)
+
+    def factor(step):                       # linear warm-up, then cosine decay to 0
+        if step < warm:
+            return (step + 1) / warm
+        return 0.5 * (1 + math.cos(math.pi * (step - warm) / max(1, total - warm)))
+    sched = torch.optim.lr_scheduler.LambdaLR(opt, factor)
+
+    run = f"{model}_{regime}" + (f"_{tag}" if tag else "")
+    out = Path(out_root) / run / f"fold{fold}"
+    out.mkdir(parents=True, exist_ok=True)
+    history, t_start = [], time.time()
+    for ep in range(1, epochs + 1):
+        enter_train_mode(net, info)
+        t0 = time.time(); loss_sum = correct = n = 0
+        for x, y in train_dl:
+            x, y = x.to(dev, non_blocking=True), y.to(dev, non_blocking=True)
+            with torch.autocast(dev, dtype=torch.bfloat16, enabled=(dev == "cuda")):
+                logits = net(x)
+            loss = nn.functional.cross_entropy(logits.float(), y, label_smoothing=smoothing)
+            opt.zero_grad(set_to_none=True); loss.backward(); opt.step(); sched.step()
+            loss_sum += loss.item() * len(y); correct += (logits.argmax(1) == y).sum().item(); n += len(y)
+        m, probs = evaluate(net, val_dl, dev)
+        h = dict(epoch=ep, train_loss=loss_sum / n, train_acc=correct / n, val_loss=m["loss"],
+                 val_acc=m["acc"], val_f1=m["f1"], lr_head=opt.param_groups[0]["lr"], seconds=time.time() - t0)
+        history.append(h)
+        print(f"{run} fold{fold} ep {ep:02d}/{epochs} | train loss {h['train_loss']:.3f} acc {h['train_acc']:.3f} | "
+              f"val loss {h['val_loss']:.3f} acc {h['val_acc']:.3f} f1 {h['val_f1']:.3f} | {h['seconds']:.1f}s")
+
+    oof = pd.DataFrame({"file": va_df["file"], "label": va_df["label"], "pred": [names[i] for i in probs.argmax(1)]})
+    for i, c in enumerate(names):
+        oof[f"p_{c}"] = probs[:, i]
+    oof["fold"] = fold
+    oof.to_csv(out / "oof.csv", index=False)
+    json.dump(history, open(out / "history.json", "w"), indent=1)
+    tot, trn = count_params(net)
+    cfg = dict(model=model, regime=regime, fold=fold, epochs=epochs, batch_size=batch_size, lr_head=lr_head,
+               lr_backbone=lr_backbone, weight_decay=wd, label_smoothing=smoothing, warmup_epochs=warmup,
+               workers=workers, seed=seed, params_total=tot, params_trainable=trn, final=history[-1],
+               total_seconds=time.time() - t_start, torch=torch.__version__,
+               device=torch.cuda.get_device_name(0) if dev == "cuda" else "cpu")
+    json.dump(cfg, open(out / "config.json", "w"), indent=1)
+    if save_weights:
+        torch.save(net.state_dict(), out / "model.pt")
+    del net, opt
+    if dev == "cuda":
+        torch.cuda.empty_cache()
+    return dict(history=history, final=history[-1], out=str(out))
