@@ -1,0 +1,29 @@
+{
+ "model": "resnet50",
+ "regime": "full",
+ "fold": 0,
+ "epochs": 25,
+ "batch_size": 32,
+ "lr_head": 0.001,
+ "lr_backbone": 0.0003,
+ "weight_decay": 0.0001,
+ "label_smoothing": 0.1,
+ "warmup_epochs": 2,
+ "workers": 4,
+ "seed": 0,
+ "params_total": 23526473,
+ "params_trainable": 23526473,
+ "final": {
+  "epoch": 25,
+  "train_loss": 0.49581360365405225,
+  "train_acc": 0.9990530303030303,
+  "val_loss": 0.17258900208906694,
+  "val_acc": 0.9818181818181818,
+  "val_f1": 0.9839308752448948,
+  "lr_head": 0.0,
+  "seconds": 10.381962299346924
+ },
+ "total_seconds": 311.19484281539917,
+ "torch": "2.14.1+cu126",
+ "device": "NVIDIA GeForce RTX 2050"
+}
