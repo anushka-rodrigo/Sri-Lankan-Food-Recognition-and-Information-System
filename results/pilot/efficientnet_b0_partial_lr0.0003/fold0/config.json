@@ -1,0 +1,29 @@
+{
+ "model": "efficientnet_b0",
+ "regime": "partial",
+ "fold": 0,
+ "epochs": 25,
+ "batch_size": 32,
+ "lr_head": 0.001,
+ "lr_backbone": 0.0003,
+ "weight_decay": 0.0001,
+ "label_smoothing": 0.1,
+ "warmup_epochs": 2,
+ "workers": 4,
+ "seed": 0,
+ "params_total": 4019077,
+ "params_trainable": 3167269,
+ "final": {
+  "epoch": 25,
+  "train_loss": 0.5195288929072294,
+  "train_acc": 0.9962121212121212,
+  "val_loss": 0.20874744241887874,
+  "val_acc": 0.9745454545454545,
+  "val_f1": 0.9764355463967331,
+  "lr_head": 0.0,
+  "seconds": 5.422842264175415
+ },
+ "total_seconds": 177.7291612625122,
+ "torch": "2.14.1+cu126",
+ "device": "NVIDIA GeForce RTX 2050"
+}
