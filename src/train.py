@@ -18,7 +18,29 @@ NUM_CLASSES = 9
 MODELS = ("efficientnet_b0", "resnet50", "mobilenet_v3_large")
 REGIMES = ("frozen", "partial", "full")
 
+class ScratchCNN(nn.Module):
+    """Blocks of (conv 3x3 -> BatchNorm -> ReLU) x n followed by max-pool, then global average pooling,
+    dropout and a 9-way linear layer, trained from random weights (no pretraining).
+    v1: widths (32,64,128,256), convs (1,1,1,1)   -> 0.39M parameters, receptive field about 46 px
+    v2: widths (32,64,128,256,256), convs (1,2,2,2,2) -> about 2.35M parameters, much larger receptive field"""
+    def __init__(self, num_classes=NUM_CLASSES, widths=(32, 64, 128, 256), convs=(1, 1, 1, 1), dropout=0.3):
+        super().__init__()
+        layers, cin = [], 3
+        for w, n in zip(widths, convs):
+            for _ in range(n):
+                layers += [nn.Conv2d(cin, w, 3, padding=1, bias=False), nn.BatchNorm2d(w), nn.ReLU(inplace=True)]
+                cin = w
+            layers.append(nn.MaxPool2d(2))
+        self.features = nn.Sequential(*layers)
+        self.pool = nn.AdaptiveAvgPool2d(1)
+        self.classifier = nn.Sequential(nn.Dropout(dropout), nn.Linear(cin, num_classes))
+        for m in self.modules():
+            if isinstance(m, nn.Conv2d):
+                nn.init.kaiming_normal_(m.weight, mode="fan_out", nonlinearity="relu")
 
+    def forward(self, x):
+        return self.classifier(torch.flatten(self.pool(self.features(x)), 1))
+    
 def build_model(name, regime, num_classes=NUM_CLASSES, pretrained=True):
     """Backbone with a new 9-way head.
     frozen: only the head trains | partial: head + last stage(s) | full: everything"""
@@ -35,6 +57,12 @@ def build_model(name, regime, num_classes=NUM_CLASSES, pretrained=True):
         net = tv.mobilenet_v3_large(weights=tv.MobileNet_V3_Large_Weights.IMAGENET1K_V2 if pretrained else None)
         net.classifier[3] = nn.Linear(net.classifier[3].in_features, num_classes)
         head, container, blocks = net.classifier[3], net.classifier, [net.features[13:], net.classifier[:3]]
+    elif name == "scratch_cnn":
+        net = ScratchCNN(num_classes)
+        head, container, blocks = net.classifier[1], net.classifier, [net.features]
+    elif name == "scratch_cnn_v2":      # v2: 5 blocks, two convs in blocks 2-5, about 2.35M parameters
+        net = ScratchCNN(num_classes, widths=(32, 64, 128, 256, 256), convs=(1, 2, 2, 2, 2))
+        head, container, blocks = net.classifier[1], net.classifier, [net.features]
     else:
         raise ValueError(f"unknown model {name}")
 
@@ -78,15 +106,15 @@ def count_params(net):
     trainable = sum(p.numel() for p in net.parameters() if p.requires_grad)
     return total, trainable
 
-def make_loaders(tr_df, va_df, batch_size=32, workers=0, seed=0):
+def make_loaders(tr_df, va_df, batch_size=32, workers=0, seed=0, mean=fd.IMAGENET_MEAN, std=fd.IMAGENET_STD):
     """same sampler and transforms as food_data, plus persistent workers (no respawn every epoch on Windows)"""
     w = torch.as_tensor(fd.sample_weights(tr_df), dtype=torch.double)
     sampler = WeightedRandomSampler(w, num_samples=len(tr_df), replacement=True,
                                     generator=torch.Generator().manual_seed(seed))
     kw = dict(num_workers=workers, pin_memory=torch.cuda.is_available(), persistent_workers=workers > 0)
-    train_dl = DataLoader(fd.FoodDataset(tr_df, fd.train_tf()), batch_size=batch_size,
+    train_dl = DataLoader(fd.FoodDataset(tr_df, fd.train_tf(mean, std)), batch_size=batch_size,
                           sampler=sampler, drop_last=True, **kw)
-    val_dl = DataLoader(fd.FoodDataset(va_df, fd.eval_tf()), batch_size=64, shuffle=False, **kw)
+    val_dl = DataLoader(fd.FoodDataset(va_df, fd.eval_tf(mean, std)), batch_size=64, shuffle=False, **kw)
     return train_dl, val_dl
 
 
@@ -107,7 +135,6 @@ def evaluate(net, loader, dev):
     m = dict(loss=loss_sum / len(y), acc=float((pred == y).mean()), f1=float(f1_score(y, pred, average="macro")))
     return m, probs
 
-
 def train_one(model, regime, fold, epochs=25, batch_size=32, lr_head=1e-3, lr_backbone=1e-4, wd=1e-4,
               smoothing=0.1, warmup=2, workers=0, seed=0, tag="", out_root=RESULTS, save_weights=False):
     """Train one model/regime on every fold except `fold`, test on `fold`, save results/<model>_<regime>[_tag]/fold<k>/.
@@ -117,8 +144,12 @@ def train_one(model, regime, fold, epochs=25, batch_size=32, lr_head=1e-3, lr_ba
     dev = "cuda" if torch.cuda.is_available() else "cpu"
     names = fd.class_names()
     tr_df, va_df = fd.fold_split(fd.load_table(), fold)
-    train_dl, val_dl = make_loaders(tr_df, va_df, batch_size, workers, seed)
-
+    mean, std = fd.IMAGENET_MEAN, fd.IMAGENET_STD
+    if model.startswith("scratch_cnn"):          # no pretrained statistics: use this fold's training-set statistics
+        ns = json.load(open(fd.META / "norm_stats.json"))[str(fold)]
+        mean, std = ns["mean"], ns["std"]
+    train_dl, val_dl = make_loaders(tr_df, va_df, batch_size, workers, seed, mean, std)
+    
     net, info = build_model(model, regime)
     net.to(dev)
     opt = torch.optim.AdamW(param_groups(net, info, lr_head, lr_backbone, wd))
@@ -161,6 +192,7 @@ def train_one(model, regime, fold, epochs=25, batch_size=32, lr_head=1e-3, lr_ba
     cfg = dict(model=model, regime=regime, fold=fold, epochs=epochs, batch_size=batch_size, lr_head=lr_head,
                lr_backbone=lr_backbone, weight_decay=wd, label_smoothing=smoothing, warmup_epochs=warmup,
                workers=workers, seed=seed, params_total=tot, params_trainable=trn, final=history[-1],
+               norm_mean=list(mean), norm_std=list(std),
                total_seconds=time.time() - t_start, torch=torch.__version__,
                device=torch.cuda.get_device_name(0) if dev == "cuda" else "cpu")
     json.dump(cfg, open(out / "config.json", "w"), indent=1)
