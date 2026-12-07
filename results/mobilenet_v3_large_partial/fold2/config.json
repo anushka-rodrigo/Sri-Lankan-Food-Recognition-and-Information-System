@@ -1,0 +1,29 @@
+{
+ "model": "mobilenet_v3_large",
+ "regime": "partial",
+ "fold": 2,
+ "epochs": 25,
+ "batch_size": 32,
+ "lr_head": 0.001,
+ "lr_backbone": 0.001,
+ "weight_decay": 0.0001,
+ "label_smoothing": 0.1,
+ "warmup_epochs": 2,
+ "workers": 4,
+ "seed": 0,
+ "params_total": 4213561,
+ "params_trainable": 3421073,
+ "final": {
+  "epoch": 25,
+  "train_loss": 0.49541170940254675,
+  "train_acc": 0.9990530303030303,
+  "val_loss": 0.1770528242596841,
+  "val_acc": 0.981549815498155,
+  "val_f1": 0.9785224590294236,
+  "lr_head": 0.0,
+  "seconds": 4.636498689651489
+ },
+ "total_seconds": 157.94297456741333,
+ "torch": "2.14.1+cu126",
+ "device": "NVIDIA GeForce RTX 2050"
+}
