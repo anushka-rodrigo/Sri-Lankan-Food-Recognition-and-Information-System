@@ -1,0 +1,41 @@
+{
+ "model": "mobilenet_v3_large",
+ "regime": "partial",
+ "trained_on": "all images",
+ "n_images": 1357,
+ "epochs": 25,
+ "batch_size": 32,
+ "lr_head": 0.001,
+ "lr_backbone": 0.001,
+ "weight_decay": 0.0001,
+ "label_smoothing": 0.1,
+ "warmup_epochs": 2,
+ "workers": 4,
+ "seed": 0,
+ "norm_mean": [
+  0.485,
+  0.456,
+  0.406
+ ],
+ "norm_std": [
+  0.229,
+  0.224,
+  0.225
+ ],
+ "classes": [
+  "dosa",
+  "hoppers",
+  "idli",
+  "kottu",
+  "milk_rice",
+  "paratha",
+  "pittu",
+  "rice",
+  "string_hoppers"
+ ],
+ "final_train_loss": 0.49681958840006873,
+ "final_train_acc": 0.9985119047619048,
+ "total_seconds": 183.78864932060242,
+ "torch": "2.14.1+cu126",
+ "device": "NVIDIA GeForce RTX 2050"
+}

@@ -22,3 +22,6 @@ venv/
 *.h5
 *.pt
 *.pth
+
+# the final model is small enough to share through git
+!models/**/model.pt

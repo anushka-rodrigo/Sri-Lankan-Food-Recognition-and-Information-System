@@ -202,3 +202,47 @@ def train_one(model, regime, fold, epochs=25, batch_size=32, lr_head=1e-3, lr_ba
     if dev == "cuda":
         torch.cuda.empty_cache()
     return dict(history=history, final=history[-1], out=str(out))
+
+def train_final(model, regime, epochs=25, batch_size=32, lr_head=1e-3, lr_backbone=1e-3, wd=1e-4,
+                smoothing=0.1, warmup=2, workers=4, seed=0, out_dir=None):
+    """Train on ALL images (no held-out fold) with the settings fixed by cross-validation, and save the weights for the app."""
+    torch.manual_seed(seed); np.random.seed(seed)
+    torch.backends.cudnn.benchmark = True
+    dev = "cuda" if torch.cuda.is_available() else "cpu"
+    t = fd.load_table()
+    train_dl, _ = make_loaders(t, t.iloc[:1], batch_size, workers, seed)      # the second (validation) loader is not used
+    net, info = build_model(model, regime)
+    net.to(dev)
+    opt = torch.optim.AdamW(param_groups(net, info, lr_head, lr_backbone, wd))
+    total, warm = epochs * len(train_dl), warmup * len(train_dl)
+
+    def factor(step):                       # linear warm-up, then cosine decay to 0
+        if step < warm:
+            return (step + 1) / warm
+        return 0.5 * (1 + math.cos(math.pi * (step - warm) / max(1, total - warm)))
+    sched = torch.optim.lr_scheduler.LambdaLR(opt, factor)
+
+    out = Path(out_dir) if out_dir else fd.ROOT / "models" / f"{model}_{regime}"
+    out.mkdir(parents=True, exist_ok=True)
+    t_start = time.time()
+    for ep in range(1, epochs + 1):
+        enter_train_mode(net, info)
+        loss_sum = correct = n = 0
+        for x, y in train_dl:
+            x, y = x.to(dev, non_blocking=True), y.to(dev, non_blocking=True)
+            with torch.autocast(dev, dtype=torch.bfloat16, enabled=(dev == "cuda")):
+                logits = net(x)
+            loss = nn.functional.cross_entropy(logits.float(), y, label_smoothing=smoothing)
+            opt.zero_grad(set_to_none=True); loss.backward(); opt.step(); sched.step()
+            loss_sum += loss.item() * len(y); correct += (logits.argmax(1) == y).sum().item(); n += len(y)
+        print(f"{model}_{regime} final model ep {ep:02d}/{epochs} | train loss {loss_sum / n:.3f} acc {correct / n:.3f}")
+
+    torch.save(net.state_dict(), out / "model.pt")
+    cfg = dict(model=model, regime=regime, trained_on="all images", n_images=len(t), epochs=epochs,
+               batch_size=batch_size, lr_head=lr_head, lr_backbone=lr_backbone, weight_decay=wd,
+               label_smoothing=smoothing, warmup_epochs=warmup, workers=workers, seed=seed,
+               norm_mean=list(fd.IMAGENET_MEAN), norm_std=list(fd.IMAGENET_STD), classes=fd.class_names(),
+               final_train_loss=loss_sum / n, final_train_acc=correct / n, total_seconds=time.time() - t_start,
+               torch=torch.__version__, device=torch.cuda.get_device_name(0) if dev == "cuda" else "cpu")
+    json.dump(cfg, open(out / "config.json", "w"), indent=1)
+    return str(out)
