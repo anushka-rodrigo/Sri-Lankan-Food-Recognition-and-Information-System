@@ -1,0 +1,14 @@
+file,label,path,n_wrong,pred_most_common
+dosa/dosa_0034.jpg,dosa,dosa/dosa_0034.jpg,6,paratha
+pittu/pittu_0016.jpg,pittu,pittu/pittu_0016.jpg,6,idli
+pittu/pittu_0020.jpg,pittu,pittu/pittu_0020.jpg,6,rice
+rice/rice_0250.jpg,rice,rice/rice_0250.jpg,6,kottu
+milk_rice/milk_rice_0099.jpg,milk_rice,milk_rice/milk_rice_0099.jpg,5,rice
+pittu/pittu_0017.jpg,pittu,pittu/pittu_0017.jpg,5,dosa
+pittu/pittu_0025.jpg,pittu,pittu/pittu_0025.jpg,5,milk_rice
+rice/rice_0263.jpg,rice,rice/rice_0263.jpg,5,idli
+idli/idli_0047.jpg,idli,idli/idli_0047.jpg,4,dosa
+milk_rice/milk_rice_0003.jpg,milk_rice,milk_rice/milk_rice_0003.jpg,4,rice
+milk_rice/milk_rice_0061.jpg,milk_rice,milk_rice/milk_rice_0061.jpg,4,rice
+milk_rice/milk_rice_0077.jpg,milk_rice,milk_rice/milk_rice_0077.jpg,4,idli
+pittu/pittu_0009.jpg,pittu,pittu/pittu_0009.jpg,4,idli

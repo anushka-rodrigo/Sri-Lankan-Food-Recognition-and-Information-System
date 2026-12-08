@@ -1,0 +1,5 @@
+model,params_M,size_MB,GMACs,cpu_ms_median,cpu_ms_p90
+mobilenet_v3_large,4.21,16.26,0.22,22.03,24.83
+efficientnet_b0,4.02,15.61,0.38,34.85,49.13
+resnet50,23.53,90.04,4.09,89.4,97.38
+scratch_cnn_v2,2.35,8.98,2.36,30.72,38.6
