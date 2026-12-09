@@ -1,0 +1,181 @@
+file,true,pred,conf,sure
+images (10).jpg,dosa,dosa,0.88,True
+images (11).jpg,dosa,dosa,0.93,True
+images (12).jpg,dosa,dosa,0.89,True
+images (13).jpg,dosa,dosa,0.84,True
+images (14).jpg,dosa,dosa,0.81,True
+images (15).jpg,dosa,dosa,0.87,True
+images (16).jpg,dosa,dosa,0.84,True
+images (17).jpg,dosa,dosa,0.88,True
+images (18).jpg,dosa,dosa,0.89,True
+images (19).jpg,dosa,dosa,0.91,True
+images (2).jpg,dosa,dosa,0.91,True
+images (21).jpg,dosa,dosa,0.91,True
+images (22).jpg,dosa,dosa,0.78,True
+images (24).jpg,dosa,dosa,0.57,False
+images (25).jpg,dosa,dosa,0.92,True
+images (26).jpg,dosa,dosa,0.91,True
+images (3).jpg,dosa,dosa,0.87,True
+images (5).jpg,dosa,dosa,0.62,True
+images (6).jpg,dosa,dosa,0.84,True
+images (8).jpg,dosa,dosa,0.7,True
+images (9).jpg,dosa,dosa,0.66,True
+images.jpg,dosa,dosa,0.92,True
+Dosa4.webp,hoppers,hoppers,0.92,True
+images (16).jpg,hoppers,hoppers,0.91,True
+images (18).jpg,hoppers,hoppers,0.9,True
+images (20).jpg,hoppers,hoppers,0.9,True
+images (21).jpg,hoppers,hoppers,0.91,True
+images (22).jpg,hoppers,hoppers,0.7,True
+images (23).jpg,hoppers,hoppers,0.9,True
+images (24).jpg,hoppers,hoppers,0.9,True
+images (6).jpg,hoppers,hoppers,0.91,True
+images (7).jpg,hoppers,hoppers,0.9,True
+images (8).jpg,hoppers,hoppers,0.92,True
+images.jpg,hoppers,hoppers,0.89,True
+idly-sambar-idli-with-sambhar-green-red-chutney-popular-south-indian-breakfast_999766-2513.avif,idli,idli,0.71,True
+images (1).jpg,idli,idli,0.9,True
+images (10).jpg,idli,idli,0.88,True
+images (11).jpg,idli,idli,0.93,True
+images (12).jpg,idli,idli,0.92,True
+images (13).jpg,idli,idli,0.92,True
+images (14).jpg,idli,idli,0.81,True
+images (15).jpg,idli,idli,0.91,True
+images (16).jpg,idli,idli,0.93,True
+images (18).jpg,idli,idli,0.94,True
+images (19).jpg,idli,idli,0.93,True
+images (20).jpg,idli,idli,0.91,True
+images (21).jpg,idli,idli,0.83,True
+images (24).jpg,idli,idli,0.91,True
+images (3).jpg,idli,idli,0.63,True
+images (4).jpg,idli,idli,0.89,True
+images (5).jpg,idli,idli,0.9,True
+images (6).jpg,idli,idli,0.92,True
+images (7).jpg,idli,idli,0.94,True
+images (8).jpg,idli,idli,0.96,True
+images (9).jpg,idli,idli,0.91,True
+images.jpg,idli,idli,0.92,True
+photo-1632104667384-06f58cb7ad44.avif,idli,idli,0.72,True
+chicken-kothu-parotta-popular-south-indian-street-food-kerala-made-shredded-porotta-chicken-kothu-parotta-popular-201039006.webp,kottu,kottu,0.92,True
+images (11).jpg,kottu,kottu,0.91,True
+images (12).jpg,kottu,kottu,0.8,True
+images (14).jpg,kottu,kottu,0.79,True
+images (2).jpg,kottu,kottu,0.91,True
+images (22).jpg,kottu,paratha,0.43,False
+images (5).jpg,kottu,kottu,0.9,True
+images (6).jpg,kottu,kottu,0.92,True
+images (7).jpg,kottu,kottu,0.93,True
+images (9).jpg,kottu,kottu,0.49,False
+1.jpg,milk_rice,milk_rice,0.7,True
+360_F_2033553065_0KuvHM32MquQ3eXRSe4ab979UFUlb9DY.jpg,milk_rice,milk_rice,0.94,True
+images (1).jpg,milk_rice,milk_rice,0.88,True
+images (10).jpg,milk_rice,milk_rice,0.86,True
+images (11).jpg,milk_rice,milk_rice,0.82,True
+images (13).jpg,milk_rice,milk_rice,0.79,True
+images (16).jpg,milk_rice,milk_rice,0.94,True
+images (18).jpg,milk_rice,milk_rice,0.61,True
+images (2).jpg,milk_rice,milk_rice,0.88,True
+images (20).jpg,milk_rice,hoppers,0.71,True
+images (21).jpg,milk_rice,milk_rice,0.78,True
+images (3).jpg,milk_rice,milk_rice,0.89,True
+images (4).jpg,milk_rice,milk_rice,0.92,True
+images (5).jpg,milk_rice,milk_rice,0.83,True
+images (6).jpg,milk_rice,milk_rice,0.89,True
+images (7).jpg,milk_rice,milk_rice,0.89,True
+images (8).jpg,milk_rice,milk_rice,0.91,True
+images (9).jpg,milk_rice,milk_rice,0.92,True
+images.jpg,milk_rice,milk_rice,0.92,True
+images (1).jpg,other,dosa,0.91,True
+images (10).jpg,other,dosa,0.64,True
+images (11).jpg,other,dosa,0.49,False
+images (12).jpg,other,dosa,0.9,True
+images (13).jpg,other,rice,0.84,True
+images (14).jpg,other,rice,0.89,True
+images (15).jpg,other,kottu,0.79,True
+images (16).jpg,other,kottu,0.31,False
+images (17).jpg,other,idli,0.65,True
+images (18).jpg,other,milk_rice,0.34,False
+images (19).jpg,other,milk_rice,0.26,False
+images (2).jpg,other,kottu,0.45,False
+images (20).jpg,other,dosa,0.85,True
+images (27).jpg,other,hoppers,0.41,False
+images (3).jpg,other,rice,0.41,False
+images (4).jpg,other,idli,0.31,False
+images (5).jpg,other,paratha,0.44,False
+images (6).jpg,other,rice,0.27,False
+images (7).jpg,other,string_hoppers,0.17,False
+images (8).jpg,other,milk_rice,0.38,False
+images (9).jpg,other,rice,0.4,False
+images.jpg,other,pittu,0.51,False
+1787012704872-parata.webp,paratha,paratha,0.9,True
+images (1).jpg,paratha,paratha,0.9,True
+images (10).jpg,paratha,paratha,0.93,True
+images (11).jpg,paratha,paratha,0.91,True
+images (12).jpg,paratha,paratha,0.92,True
+images (13).jpg,paratha,paratha,0.93,True
+images (14).jpg,paratha,paratha,0.89,True
+images (18).jpg,paratha,paratha,0.87,True
+images (19).jpg,paratha,paratha,0.92,True
+images (20).jpg,paratha,paratha,0.93,True
+images (21).jpg,paratha,paratha,0.87,True
+images (22).jpg,paratha,paratha,0.91,True
+images (4).jpg,paratha,paratha,0.92,True
+images (5).jpg,paratha,paratha,0.87,True
+images (6).jpg,paratha,paratha,0.91,True
+images (7).jpg,paratha,paratha,0.88,True
+images (8).jpg,paratha,paratha,0.93,True
+indian-paratha-multi-layered-flat-bread-36118722.webp,paratha,paratha,0.92,True
+images (2).jpg,pittu,pittu,0.9,True
+images (3).jpg,pittu,milk_rice,0.35,False
+images (4).jpg,pittu,pittu,0.45,False
+images (5).jpg,pittu,pittu,0.9,True
+images.jpg,pittu,milk_rice,0.75,True
+indian-breakfast-dish-14894273.webp,pittu,pittu,0.41,False
+indian-food-pittu-onions-souse-dhal-curry-165415035.webp,pittu,pittu,0.78,True
+kerala-traditional-famous-breakfast-puttu-kadala-curry-pittu-chana-masala-served-over-rustic-wooden-background-selective-223998021.webp,pittu,pittu,0.78,True
+puttu-indian-dish-steamed-ground-rice-layered-coconut-165756304.webp,pittu,pittu,0.49,False
+puttu-white-plate-bg-steam-cake-raw-rice-pacharisi-maavu-breakfast-item-made-using-flour-which-garnished-carrot-mint-213060513.webp,pittu,pittu,0.81,True
+puttu-white-plate-bg-steam-cake-raw-rice-pacharisi-maavu-chana-curry-banana-breakfast-item-made-using-flour-arranged-213060553.webp,pittu,idli,0.78,True
+rice-puttu-steamed-cake-egg-roast-curry-women-hand-preparing-breakfast-chickpea-popular-kerala-indian-food-india-190408753.webp,pittu,pittu,0.93,True
+rice-puttu-steamed-rice-cake-egg-roast-curry-yellow-banana-chicken-curry-chickpea-curry-popular-kerala-breakfast-food-190408995.webp,pittu,pittu,0.89,True
+rice-puttu-steamed-rice-cake-egg-roast-curry-yellow-banana-green-gram-chickpea-curry-popular-kerala-breakfast-food-190408575.webp,pittu,idli,0.5,False
+rice-puttu-steamed-rice-cake-egg-roast-curry-yellow-banana-green-gram-chickpea-curry-popular-kerala-breakfast-food-190408592.webp,pittu,idli,0.38,False
+rice-puttu-steamed-rice-cake-egg-roast-curry-yellow-banana-green-gram-chickpea-curry-popular-kerala-breakfast-food-190409071.webp,pittu,hoppers,0.64,True
+white-raw-rice-puttu-pittu-wooden-background-steam-cake-arisi-maavu-puto-breakfast-item-made-using-flour-arranged-black-plate-216109634.webp,pittu,pittu,0.91,True
+white-rice-puttu-banana-leaf-puttu-white-rice-puttu-kerala-special-breakfast-items-made-using-rice-flour-which-very-healthy-219773149.webp,pittu,pittu,0.49,False
+white-rice-puttu-kerala-special-breakfast-items-made-using-flour-which-very-healthy-arranged-earthenware-218044166.webp,pittu,pittu,0.95,True
+white-rice-puttu-puttu-white-rice-puttu-kerala-special-breakfast-items-made-using-rice-flour-which-very-healthy-arranged-218044428.webp,pittu,pittu,0.92,True
+white-rice-rolls-roll-steamed-grated-coconut-44013872.webp,pittu,pittu,0.91,True
+basmati-rice-coriander-leaf-29146248.webp,rice,rice,0.9,True
+images (1).jpg,rice,rice,0.87,True
+images (10).jpg,rice,rice,0.92,True
+images (11).jpg,rice,rice,0.92,True
+images (12).jpg,rice,rice,0.91,True
+images (13).jpg,rice,rice,0.82,True
+images (14).jpg,rice,rice,0.9,True
+images (16).jpg,rice,rice,0.91,True
+images (17).jpg,rice,rice,0.89,True
+images (19).jpg,rice,rice,0.87,True
+images (20).jpg,rice,string_hoppers,0.81,True
+images (21).jpg,rice,rice,0.89,True
+images (3).jpg,rice,rice,0.92,True
+images (4).jpg,rice,rice,0.92,True
+images (8).jpg,rice,rice,0.92,True
+images (9).jpg,rice,rice,0.94,True
+istockphoto-2161154279-612x612.jpg,rice,rice,0.85,True
+1.jpg,string_hoppers,string_hoppers,0.94,True
+images (1).jpg,string_hoppers,string_hoppers,0.91,True
+images (11).jpg,string_hoppers,string_hoppers,0.93,True
+images (12).jpg,string_hoppers,string_hoppers,0.89,True
+images (13).jpg,string_hoppers,string_hoppers,0.95,True
+images (14).jpg,string_hoppers,string_hoppers,0.89,True
+images (15).jpg,string_hoppers,string_hoppers,0.8,True
+images (19).jpg,string_hoppers,string_hoppers,0.93,True
+images (2).jpg,string_hoppers,string_hoppers,0.91,True
+images (21).jpg,string_hoppers,string_hoppers,0.65,True
+images (22).jpg,string_hoppers,string_hoppers,0.91,True
+images (23).jpg,string_hoppers,string_hoppers,0.89,True
+images (3).jpg,string_hoppers,string_hoppers,0.93,True
+images (4).jpg,string_hoppers,string_hoppers,0.9,True
+images (7).jpg,string_hoppers,string_hoppers,0.92,True
+images (9).jpg,string_hoppers,string_hoppers,0.88,True

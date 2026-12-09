@@ -25,3 +25,8 @@ venv/
 
 # the final model is small enough to share through git
 !models/**/model.pt
+
+# independent test photos: share via Drive, keep only the source list in git
+data/photo_test/*
+data/photo_test_removed/*
+!data/photo_test/sources.csv
