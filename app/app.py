@@ -20,6 +20,7 @@ def main():
     st.set_page_config(page_title="Sri Lankan Food Recognition")
     st.title("Sri Lankan Food Recognition")
     st.write("Upload a photo to see the model’s top three matches across nine dishes.")
+    st.caption("The model supports nine dishes. Other images can still receive high scores.")
     photo = st.file_uploader("Food photo", type=["jpg", "jpeg", "png", "webp"])
     if photo is None:
         return
@@ -36,6 +37,16 @@ def main():
     st.image(preview, caption=photo.name, width=360)
     with st.spinner("Classifying your photo…"):
         result = load_predictor().predict(photo_image)
+
+    answer = result["answer"]
+    if answer is None:
+        st.warning("Not sure. Try another photo. This image may fall outside the nine supported dishes.")
+    else:
+        st.subheader(f'Predicted dish: {answer["display_name"]}')
+        if result["confidence"] >= 0.80:
+            st.success("High model confidence")
+        else:
+            st.info("Moderate model confidence")
 
     st.subheader("Top three matches")
     for match in result["top3"]:
