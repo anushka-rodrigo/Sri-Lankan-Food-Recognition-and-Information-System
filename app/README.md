@@ -8,4 +8,4 @@ python -m pip install -r app/requirements.txt
 python -m streamlit run app/app.py
 ```
 
-Upload a JPEG, PNG, or WebP photo. The app previews the image and shows the model's top three matches. The model weights and class metadata are loaded from the repository.
+Upload one or more JPEG, PNG, or WebP photos, or choose Camera. Select a photo to preview it, then click **Analyze photos**. Use the photo selector to explore results and **Clear photos** to start again. For phone camera testing, open the app over HTTPS.
