@@ -1,11 +1,14 @@
 """Streamlit entry point for single-photo food recognition."""
+import csv
 from pathlib import Path
+import re
 import sys
 
 from PIL import Image, ImageOps
 import streamlit as st
 
 ROOT = Path(__file__).resolve().parents[1]
+FOOD_LOOKUP = ROOT / "data" / "food_info" / "data" / "food_lookup.csv"
 sys.path.insert(0, str(ROOT / "src"))
 
 
@@ -14,6 +17,47 @@ def load_predictor():
     from predict import FoodPredictor
 
     return FoodPredictor(device="cpu")
+
+
+@st.cache_data
+def load_food_lookup():
+    with FOOD_LOOKUP.open(encoding="utf-8-sig", newline="") as file:
+        return {row["class_name"]: row for row in csv.DictReader(file)}
+
+
+def show_food_details(lookup_name):
+    food = load_food_lookup().get(lookup_name)
+    if food is None:
+        st.info("Nutrition and recipe details are unavailable for this dish.")
+        return
+
+    st.subheader("Nutrition and recipe")
+    st.caption(
+        f'Approximate nutrition for the reference dish: {food["serving_description"]} '
+        f'({food["status"]}).'
+    )
+    nutrients = (
+        ("Energy", "kcal", "kcal"),
+        ("Protein", "protein_g", "g"),
+        ("Carbohydrates", "carbs_g", "g"),
+        ("Fat", "fat_g", "g"),
+        ("Fibre", "fiber_g", "g"),
+    )
+    for label, field, unit in nutrients:
+        raw_value = food[field].strip()
+        value = f"{raw_value} {unit}" if raw_value and raw_value != "N/A" else "Not available"
+        st.markdown(f"**{label}** · {value}")
+
+    with st.expander("Ingredients and cooking steps"):
+        st.markdown("**Ingredients**")
+        st.markdown("\n".join(f"- {item.strip()}" for item in food["ingredients"].split(";")))
+        st.markdown("**Cooking steps**")
+        steps = re.split(r"\s+(?=\d+\.\s)", food["steps"].strip())
+        st.markdown("\n".join(steps))
+
+    with st.expander("Sources and notes"):
+        for source in food["source"].split("|"):
+            st.write(source.strip())
 
 
 def main():
@@ -54,6 +98,8 @@ def main():
             match["prob"],
             text=f'{match["display_name"]} · {match["prob"]:.1%}',
         )
+    if answer is not None:
+        show_food_details(answer["lookup_name"])
 
 
 if __name__ == "__main__":
