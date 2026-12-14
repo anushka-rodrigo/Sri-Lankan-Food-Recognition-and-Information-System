@@ -8,4 +8,8 @@ python -m pip install -r app/requirements.txt
 python -m streamlit run app/app.py
 ```
 
-Upload one or more JPEG, PNG, or WebP photos, or choose Camera. Select a photo to preview it, then click **Analyze photos**. Use the photo selector to explore results and **Clear photos** to start again. For phone camera testing, open the app over HTTPS.
+Add JPEG, PNG, or WebP photos, select a thumbnail to preview it, and select **Analyze dish** or **Analyze photos**. On supported phones, **Take a photo** opens the native camera. Streamlit serves the interface and runs local CPU inference.
+
+Nutrition values describe reference servings, not measured portions. Desktop live capture requires localhost or HTTPS and camera permission. If unavailable, use **Choose photos**. On touch devices the app requests native camera capture.
+
+Test asset only: [Hopper photo by SijiR](https://commons.wikimedia.org/wiki/File:Sri_Lankan_Appam_IMG20261115213905.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

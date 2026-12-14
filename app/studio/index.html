@@ -1,0 +1,62 @@
+<div class="food-studio">
+  <header><div class="bar">
+    <svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="13" fill="currentColor"/><g stroke="#382636" stroke-width="2.3" fill="none" stroke-linecap="round"><path d="M8 20h24q-2 11-12 11T8 20ZM20 20Q17 8 30 8q0 10-10 12ZM19 19Q9 19 10 11q9 0 9 8Z"/></g></svg>
+    <strong>__TITLE__</strong>
+    <button id="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.01"/></svg>Photo tips</button>
+  </div></header>
+  <main>
+    <div class="intro">
+      <svg class="dish" viewBox="0 0 260 154" aria-hidden="true">
+        <ellipse cx="130" cy="140" rx="91" ry="7" fill="#e9ddce"/>
+        <g stroke="#372535" stroke-width="3">
+          <path fill="#779976" d="M95 91Q29 92 14 37q58-1 81 54Z"/>
+          <path d="M94 92 29 48m32 21-5-19m16 27-27-2"/>
+          <path fill="#f7b345" d="M165 79 227 9q8-6 11 2t-66 77Z"/>
+          <path fill="#fff9ee" d="M46 87Q44 67 65 66q-1-17 20-17 8-17 28-9 18-12 32 5 19-2 24 16 20 0 22 26Z"/>
+          <path fill="#e86a43" d="M135 83q10-35 43-22 29-13 36 24Z"/>
+          <path fill="#6c976a" d="M175 63q-10-23-25-17 4 17 25 17 6-22 24-15-5 15-24 15Z"/>
+          <path d="m81 62 4 2m13-11 3 4m10 11 5-2m13-14 4 3M69 77l4-2m20-3 4 4m29 0 3-3" stroke-width="2"/>
+          <path fill="#f9b342" d="M35 82h190q-15 46-74 54h-43q-61-10-73-54Z"/>
+          <path fill="#392839" d="M95 132h68l-4 9H99Z"/>
+          <path d="M43 97h173m-158 14h143"/>
+          <path stroke-width="2" d="m54 98 11 12 11-12 11 12 11-12 11 12 11-12 11 12 11-12 11 12 11-12 11 12 11-12 11 12 11-12"/>
+        </g>
+        <g class="steam" stroke="#cc5231" stroke-width="3"><path d="M91 31q-8-6 0-14m22 8q-9-8 0-20m20 26q-7-7 1-14"/></g>
+      </svg>
+      <h1>Discover your <em>dish.</em></h1>
+      <p>Identify a Sri Lankan dish from a photo, then explore its nutrition and learn how to cook it.</p>
+    </div>
+    <div class="workspace">
+      <section class="queue" aria-label="Meal photos">
+        <label class="drop" id="drop" for="files" tabindex="0" role="button">
+          <svg class="upload" viewBox="0 0 110 91" aria-hidden="true">
+            <rect x="12" y="15" width="64" height="58" rx="9" fill="#ffc568" transform="rotate(-13 44 44)"/>
+            <g transform="rotate(7 60 45)"><rect x="28" y="14" width="64" height="58" rx="9" fill="#fffdf7"/><path d="M35 58 50 41l10 11 10-15 15 19v7H35Z" fill="#ea794d"/><circle cx="47" cy="30" r="6" fill="#ffc568"/></g>
+            <circle cx="88" cy="67" r="15" fill="#382636"/><path stroke="white" d="M88 60v14m-7-7h14"/>
+          </svg>
+          <strong>Drop food photos here</strong>
+          <small>JPG, PNG or WebP · 20 MB per photo</small>
+        </label>
+        <div class="capture-row">
+        <label class="browse" for="files" role="button" tabindex="0"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="m4 18 5-5 3 3 4-5 5 6"/></svg>Choose photos</label>
+        <input id="files" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+        <label class="camera" for="camera" tabindex="0" role="button"><svg viewBox="0 0 24 24"><path d="M3 7h4l2-3h6l2 3h4v13H3Z"/><circle cx="12" cy="13" r="4"/></svg>Take a photo</label>
+        <input id="camera" type="file" accept="image/*" capture="environment" hidden>
+        </div>
+        <div id="queue" class="thumbs" aria-label="Select a photo"></div>
+        <div class="actions">
+          <button id="clear" hidden>New scan</button>
+          <button class="primary" id="analyze" hidden>Analyze again</button>
+        </div>
+        <p id="status" role="status"></p>
+      </section>
+      <section id="result" class="result" aria-label="Photo analysis" tabindex="-1"></section>
+    </div>
+    <aside><span>Use natural light</span><span>Show the whole dish</span><span>One dish per photo</span></aside>
+  </main>
+  <dialog id="viewfinder" aria-label="Take a photo">
+    <video id="live" autoplay muted playsinline></video>
+    <form method="dialog" class="actions"><button>Cancel</button><button type="button" id="capture" class="primary" disabled>Capture</button></form>
+  </dialog>
+  <dialog id="tips"><h2>Tips for a clearer match</h2><ul><li>Focus on one dish per photo.</li><li>Use natural light and avoid deep shadows.</li><li>Frame the whole dish from above.</li></ul><p>Nutrition estimates describe a reference serving. The scanner cannot weigh your portion.</p><form method="dialog"><button class="primary">Got it</button></form></dialog>
+</div>
