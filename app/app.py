@@ -83,6 +83,7 @@ def main():
         }
         /* The workspace provides its own progress and busy controls. */
         [data-testid="stHeader"],
+        [data-testid="stSkillsNudgeAnchor"],
         [data-testid="stStatusWidget"]:has([data-testid="stStatusWidgetRunningIcon"]) {
             display: none;
         }
@@ -93,9 +94,11 @@ def main():
         </style>
     """)
     markup = (ASSETS / "index.html").read_text(encoding="utf-8")
+    demo_photo = base64.b64encode((ASSETS / "chicken-kottu.jpg").read_bytes()).decode("ascii")
+    kiribath_photo = base64.b64encode((ASSETS / "kiribath.jpg").read_bytes()).decode("ascii")
     workspace = st.components.v2.component(
         "food_workspace",
-        html=markup.replace("__TITLE__", TITLE),
+        html=markup.replace("__TITLE__", TITLE).replace("__DEMO_PHOTO__", demo_photo).replace("__KIRIBATH_PHOTO__", kiribath_photo),
         css=(ASSETS / "studio.css").read_text(encoding="utf-8"),
         js=(ASSETS / "studio.js").read_text(encoding="utf-8"),
     )
