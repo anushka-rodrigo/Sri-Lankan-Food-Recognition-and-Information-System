@@ -101,7 +101,7 @@ The app only needs the model, `data/meta`, `data/food_info` and a CPU build of P
 - Natural-looking pittu is only 32 images; most pittu photos have an over-sharpened look.
 - The app accepts JPEG, PNG and WebP (up to 20 MB per photo). HEIC photos are not supported.
 
-## Team
+## Team member details
 
 | Name | Index No. | Reg. No. | Department |
 |---|---|---| --- |
@@ -109,6 +109,15 @@ The app only needs the model, `data/meta`, `data/food_info` and a CPU build of P
 | M.M.F. Ramla | FC221030 | FC115304 | CS |
 | Y.R.N. Sanjaya | FC221050 | FC116340 | CS |
 | M.D.S.H. Edirisinghe | FC221012 | FC115262 | CS |
+
+## Roles and contributions
+
+| Member | Main role | Secondary roles | Responsibilities |
+|---|---|---|---|
+| M.A.O. Rodrigo | Project Lead & ML Engineer | Model Evaluation Analyst, Repository Maintainer | Preprocessing pipeline, training and comparison of the models, threshold choice, independent photo test, final model, repo structure and README |
+| M.M.F. Ramla | Dataset Curator & Technical Writer | Documentation Lead (report), Source & Licence Tracker | Image collection, source credits, the report, and the limitations and ethics sections |
+| Y.R.N. Sanjaya | Application Developer  | Food Information Data Compiler, UI/UX Designer, Integration Engineer | Streamlit app, model and lookup integration, "not sure" and "Not available" handling, phone camera support, `app/README.md`. Additionally, prepared the food_info dataset. |
+| M.D.S.H. Edirisinghe | QA & Testing Engineer | - | Test the final model and application and evaluate it. Support data collection. |
 
 ## Credits
 
