@@ -1,6 +1,8 @@
 # Sri Lankan Food Recognition and Information System
 
-A deep learning mini project (CCS 3572 | CSE 3582 – Deep Learning, Faculty of Computing, USJ). A user uploads or takes a photo of a Sri Lankan food, a CNN identifies it, and the system shows the food's **ingredients, a recipe and approximate nutrition information**.
+A deep learning mini project for CCS 3572 / CSE 3582 at the Faculty of Computing, University of Sri Jayewardenepura. Upload, paste, or take a photo of a Sri Lankan dish to see the model’s ranked predictions, ingredients, a recipe, and estimated nutrition for a reference serving.
+
+Built by M.A.O. Rodrigo, M.M.F. Ramla, Y.R.N. Sanjaya, and M.D.S.H. Edirisinghe. See the [team roster](#team-member-details) and [roles and contributions](#roles-and-contributions).
 
 ## Classes (9)
 
@@ -67,7 +69,9 @@ print(x.shape)                                 # expect torch.Size([32, 3, 224, 
 
 ### Run the app
 
-The app only needs the model, `data/meta`, `data/food_info` and a CPU build of PyTorch. It does not need the image data. Follow [app/README.md](app/README.md).
+The Streamlit app uses the model, `data/meta`, `data/food_info` and a CPU build of PyTorch. The training images are optional. Streamlit loads the HTML, CSS, JavaScript and sample photos from `app/studio/`.
+
+Follow the [app setup guide](app/README.md) to install the dependencies, then run `python -m streamlit run app/app.py` from the repository root. To try the app without uploading a photo, open **About the project** and select a sample dish.
 
 ## Pipeline
 
