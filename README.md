@@ -12,25 +12,29 @@ Dosa · Hoppers · Idli · Kottu · Milk Rice · Parata · Pittu · Rice · Stri
 photo → resize/normalize → CNN → class probabilities → top prediction → look up food info → show result
 ```
 
-- **Model:** PyTorch / torchvision. Pretrained EfficientNet-B0 and ResNet-50 (MobileNetV3 as the lightweight option) are compared as frozen feature extractors and with partial and full fine-tuning, against a CNN trained from scratch.
+- **Model:** PyTorch / torchvision. Pretrained EfficientNet-B0, ResNet-50 and MobileNetV3-Large are compared as frozen feature extractors and with partial and full fine-tuning, against a CNN trained from scratch. The final model is **MobileNetV3-Large with partial fine-tuning** (`models/mobilenet_v3_large_partial/model.pt`), about 22 ms per image on a CPU.
+- **Predictor:** `src/predict.py` (`FoodPredictor`) takes a photo and returns the top 3 classes with confidences and display names. If the top confidence is below **0.6**, the answer is "not sure".
 - **Food info:** ingredients, recipe and nutrition come from a curated metadata table (`data/food_info/data/food_lookup.csv`). The CNN only predicts the class. The information is looked up by the exact class name. See the [label mapping](data/food_info/README.md) if the model uses the cleaned notebook folder names.
+- **App:** `app/app.py` is a Streamlit app. It takes one or more photos (upload or phone camera), shows the predicted dish and its confidence, and shows the nutrition, ingredients and method. Below 0.6 it says "Not sure". See [app/README.md](app/README.md).
 
 ## Project structure
 
 ```
 Sri-Lankan-Food-Recognition-and-Information-System/
+├─ app/                Streamlit demo app (app.py, studio/ UI files, README)
 ├─ data/
 │  ├─ imgs_raw/        original images (not in GitHub, see data/imgs_raw/README.md)
 │  ├─ imgs_cleaned/    cleaned images (not in GitHub, see data/imgs_cleaned/README.md)
 │  ├─ imgs_prepared/   images after preprocessing (not in GitHub, shared via Drive)
 │  ├─ meta/            tables: master, folds (splits), near-duplicate groups, class map, normalisation stats
+│  ├─ photo_test/      independent test photos (not in GitHub, shared via Drive; only sources.csv is in GitHub)
 │  └─ food_info/       food metadata: ingredients, recipes, nutrition (in GitHub)
-├─ docs/           stage notes (data preparation, training)
-├─ notebooks/      cleaning, preprocessing, experiments, smoke test
-├─ src/            food_data.py (input pipeline), train.py (training)
-├─ results/        experiment outputs (predictions, training curves)
-├─ models/         saved model weights (if small)
-├─ reports/        report, figures, slides
+├─ docs/               stage notes (data preparation, training, app UI)
+├─ notebooks/          cleaning, preprocessing, experiments, smoke test
+├─ src/                food_data.py (input pipeline), train.py (training), predict.py (inference)
+├─ results/            experiment outputs (predictions, training curves, independent test results)
+├─ models/             final MobileNetV3-Large weights (model.pt, in GitHub)
+├─ reports/            report, figures, slides
 ├─ environment.yml, requirements.txt
 └─ README.md
 ```
@@ -61,6 +65,10 @@ x, y = next(iter(fd.train_loader(tr, fd.train_tf(), batch_size=32)))
 print(x.shape)                                 # expect torch.Size([32, 3, 224, 224])
 ```
 
+### Run the app
+
+The app only needs the model, `data/meta`, `data/food_info` and a CPU build of PyTorch. It does not need the image data. Follow [app/README.md](app/README.md).
+
 ## Pipeline
 
 1. Collect and clean images (duplicates, wrong labels, low quality)
@@ -69,14 +77,29 @@ print(x.shape)                                 # expect torch.Size([32, 3, 224, 
 4. Fine-tune pretrained models (frozen, partial, full) and compare them with a CNN trained from scratch
 5. Evaluate with 5-fold cross-validation: macro-F1, per-class metrics, confusion matrix
 6. Connect predictions to food information
+7. Check the final model on an independent set of web photos (`data/photo_test`) that was not used for training or for choosing the 0.6 "not sure" threshold
+8. Serve predictions and food information in the Streamlit app
+
+## Independent photo test
+
+180 web photos that were not used for training: 158 of the nine dishes and 22 "other" (not one of the nine). Per-photo results are in `results/photo_test_results.csv`.
+
+| Check | Result |
+|---|---|
+| Top-1 accuracy on the nine dishes | 94.3% (149 / 158) |
+| Weakest class | Pittu, 71% |
+| "Other" photos withheld as "not sure" | 14 of 22 |
+| "Other" photos accepted as one of the nine dishes | 8 of 22 (confidence up to 0.91) |
 
 ## Limitations
 
 - One dominant dish per photo is assumed.
-- Nutrition values are approximate: they come from published reference profiles and recipe estimates. The Rice lookup shows plain cooked rice nutrition.
+- The model knows only nine dishes and always ranks one of them first. The 0.6 threshold withholds most unrelated photos, but not all (see the independent photo test).
+- Models were compared with 5-fold cross-validation on shared folds. The final model was then checked on the independent photo test above. Those photos come from the web, so performance on phone camera photos is less measured.
+- Nutrition values are approximate: they come from published reference profiles and recipe estimates, for a reference serving rather than your portion. The Rice lookup shows plain cooked rice nutrition. Some values are missing in the source and the app shows "Not available" (this does not mean zero).
 - Metadata describes one reference variant per food, not every regional variation.
-- There is no locked test set: scores are 5-fold cross-validation scores on shared folds.
 - Natural-looking pittu is only 32 images; most pittu photos have an over-sharpened look.
+- The app accepts JPEG, PNG and WebP (up to 20 MB per photo). HEIC photos are not supported.
 
 ## Team
 
@@ -89,7 +112,7 @@ print(x.shape)                                 # expect torch.Size([32, 3, 224, 
 
 ## Credits
 
-Image datasets are listed below. Recipe and nutrition metadata sources are listed in `data/food_info/README.md`.
+Image datasets are listed below. Recipe and nutrition metadata sources are listed in `data/food_info/README.md`. The independent test photos are not redistributed; their sources are listed in `data/photo_test/sources.csv`.
 
 **Table 1: Image sources**
 
