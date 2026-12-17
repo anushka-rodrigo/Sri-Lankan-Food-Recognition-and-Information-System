@@ -7,4 +7,4 @@ scikit-learn
 scipy
 opencv-python-headless
 ipykernel
-streamlit==1.68.0
+streamlit>=1.68,<2

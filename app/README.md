@@ -8,12 +8,17 @@ python -m pip install -r app/requirements.txt
 python -m streamlit run app/app.py
 ```
 
+The app needs these repository files: `models/mobilenet_v3_large_partial/model.pt`, `data/meta/classes.json`, `data/meta/class_map.csv` and `data/food_info/data/food_lookup.csv`. The training images are not needed. The first photo is slower because the model loads once.
+
+To open it from a phone, put the phone and the computer on the same network (use a hotspot if the Wi-Fi isolates devices) and start the app with `--server.address 0.0.0.0`. Then open `http://<computer-ip>:8501` on the phone and allow the Windows firewall prompt.
+
 ## Using the interface
 
 1. Choose or drop JPEG, PNG, or WebP images up to 20 MB each. You can also paste a copied image with **Ctrl+V** or **Cmd+V**. Copy the image itself, since a web address alone won't add a photo.
 2. Select a thumbnail to preview it. Use the **×** on a queued photo to remove it, then choose **Analyze dish** or **Analyze photos**. Streamlit runs inference on the server CPU.
 3. Open **Dish predictions** to compare the three highest scoring matches. For a batch, expand **Batch photos** below the results to switch dishes.
 4. Explore **Nutrition**, **Ingredients**, **Method** and **Sources**. Select **Scan another dish** to start over.
+5. A prediction below 0.6 confidence shows **Not sure** and no nutrition card, because the photo may not be one of the nine dishes. HEIC photos are not supported.
 
 **Take a photo** requests native capture on supported phones. Desktop camera access requires localhost or HTTPS and camera permission. Use **Choose photos** if capture is unavailable.
 
